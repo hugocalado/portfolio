@@ -1,3 +1,66 @@
+const autoplayVideos = Array.from(document.querySelectorAll('[data-autoplay-video]'));
+
+function startMutedAutoplay(video) {
+  video.autoplay = true;
+  video.loop = true;
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.controls = false;
+  video.setAttribute('muted', '');
+  video.setAttribute('playsinline', '');
+  video.setAttribute('webkit-playsinline', '');
+  video.removeAttribute('controls');
+
+  if (!video.paused || video.dataset.playAttempt === 'pending') return;
+
+  video.dataset.playAttempt = 'pending';
+  let playRequest;
+  try {
+    playRequest = video.play();
+  } catch {
+    delete video.dataset.playAttempt;
+    return;
+  }
+
+  if (playRequest?.then) {
+    playRequest.then(
+      () => delete video.dataset.playAttempt,
+      () => delete video.dataset.playAttempt,
+    );
+  } else {
+    delete video.dataset.playAttempt;
+  }
+}
+
+autoplayVideos.forEach((video) => {
+  video.addEventListener('loadedmetadata', () => startMutedAutoplay(video));
+  video.addEventListener('canplay', () => startMutedAutoplay(video));
+  startMutedAutoplay(video);
+
+  if ('IntersectionObserver' in window) {
+    const videoVisibility = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) startMutedAutoplay(video);
+    }, { threshold: 0.05 });
+    videoVisibility.observe(video);
+  }
+});
+
+function retryVideoAutoplay() {
+  autoplayVideos.forEach(startMutedAutoplay);
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) retryVideoAutoplay();
+});
+window.addEventListener('pageshow', retryVideoAutoplay);
+
+['pointerdown', 'touchstart', 'keydown'].forEach((eventName) => {
+  document.addEventListener(eventName, () => {
+    retryVideoAutoplay();
+  }, { once: true, passive: eventName !== 'keydown' });
+});
+
 const menuButton = document.querySelector('.menu-toggle');
 const siteNav = document.querySelector('#site-nav');
 const menuLabel = menuButton?.querySelector('.menu-toggle-label');

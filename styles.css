@@ -71,6 +71,10 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
 .portrait-crop { position: relative; width: 100%; aspect-ratio: 273 / 365; overflow: hidden; background-color: #fe3b0d; -webkit-clip-path: url(#portrait-box-shape); clip-path: url(#portrait-box-shape); }
 .portrait-crop picture { display: block; width: 100%; height: 100%; }
 .portrait-image { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+[data-autoplay-video] { pointer-events: none; -webkit-appearance: none; }
+[data-autoplay-video]::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+[data-autoplay-video]::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
+[data-autoplay-video]::-webkit-media-controls { display: none !important; }
 .hero-tag { --tag-angle: -5deg; position: absolute; z-index: 2; right: -40px; bottom: 54px; display: block; width: clamp(150px, 12vw, 190px); height: auto; transform: rotate(var(--tag-angle)); animation: hero-tag-float 4.6s ease-in-out infinite; }
 @keyframes hero-tag-float { 0%, 100% { transform: translateY(0) scale(1) rotate(var(--tag-angle)); } 50% { transform: translateY(-10px) scale(1.04) rotate(var(--tag-angle)); } }
 

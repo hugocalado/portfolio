@@ -36,7 +36,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .section-pad { padding-inline: var(--page-gutter); }
 .site-header { position: absolute; z-index: 10; top: 18px; right: 0; left: 0; display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 1668px; height: 92px; margin-inline: auto; padding-inline: clamp(48px, 16vw, 340px); }
 .wordmark { display: inline-flex; min-height: 44px; align-items: center; gap: 0; }
-.wordmark img { display: block; width: clamp(58px, 5.2vw, 72px); height: auto; }
+.wordmark img { display: block; width: clamp(120px, 10vw, 172px); height: auto; }
 .site-nav { display: flex; align-items: center; gap: clamp(26px, 4vw, 58px); font-size: 12px; font-weight: 600; letter-spacing: .035em; }
 .site-nav > a { transition: opacity .2s ease; }
 .site-nav > a:hover { opacity: .66; }
@@ -247,8 +247,7 @@ html.has-scroll-reveal [data-scroll-reveal="header"].is-visible { transform: non
   html { scroll-padding-top: 72px; }
   .section-pad { padding-left: max(var(--page-gutter), env(safe-area-inset-left)); padding-right: max(var(--page-gutter), env(safe-area-inset-right)); }
   .site-header { top: max(12px, env(safe-area-inset-top)); height: 73px; padding-left: max(clamp(40px, 10vw, 64px), env(safe-area-inset-left)); padding-right: max(clamp(40px, 10vw, 64px), env(safe-area-inset-right)); }
-  .wordmark img { width: 58px; }
-  .wordmark--footer img { width: 126px; }
+  .wordmark img, .wordmark--footer img { width: 126px; }
   .menu-toggle { z-index: 12; display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: flex-end; gap: 10px; padding: 10px 0 10px 10px; border: 0; background: transparent; color: var(--cream); font-size: 10px; }
   .menu-toggle-lines { display: flex; width: 22px; flex-direction: column; gap: 5px; }
   .menu-toggle-lines i { display: block; height: 1px; background: currentColor; transition: transform .2s ease; }

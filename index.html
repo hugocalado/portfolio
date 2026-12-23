@@ -74,8 +74,9 @@
         </div>
 
         <div class="hero-art" data-scroll-reveal="media" data-scroll-delay="110">
-          <div class="portrait-crop">
-            <video class="portrait-image" autoplay loop muted playsinline webkit-playsinline preload="metadata" poster="assets/1221.webp" aria-label="Retrato de Hugo Calado em movimento sobre fundo laranja" width="640" height="906" data-autoplay-video disablepictureinpicture disableremoteplayback>
+          <div class="portrait-crop autoplay-frame" data-autoplay-frame>
+            <img class="autoplay-fallback" src="assets/1221.webp" alt="" aria-hidden="true" width="640" height="906">
+            <video class="portrait-image" autoplay loop muted playsinline webkit-playsinline preload="metadata" aria-label="Retrato de Hugo Calado em movimento sobre fundo laranja" width="640" height="906" data-autoplay-video disablepictureinpicture disableremoteplayback>
               <source src="assets/hero-portrait-loop.mp4" type="video/mp4">
               Seu navegador não conseguiu reproduzir o vídeo.
             </video>
@@ -110,7 +111,8 @@
       <section class="work section-pad" id="trabalho" aria-labelledby="work-title">
         <article class="case-card">
           <div class="work-carousel" data-scroll-reveal="media">
-            <div class="work-carousel-viewport">
+            <div class="work-carousel-viewport autoplay-frame" data-autoplay-frame>
+              <img class="autoplay-fallback" src="assets/sobre-mim-animado.webp" alt="" aria-hidden="true" width="695" height="491">
               <video class="work-carousel-animation" autoplay loop muted playsinline webkit-playsinline preload="metadata" aria-label="Animação em loop mostrando os projetos visuais de Hugo Calado" width="695" height="491" data-autoplay-video disablepictureinpicture disableremoteplayback>
                 <source src="assets/sobre-mim-loop.mp4" type="video/mp4">
                 Seu navegador não conseguiu reproduzir o vídeo.

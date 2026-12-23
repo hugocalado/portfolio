@@ -12,7 +12,11 @@ function startMutedAutoplay(video) {
   video.setAttribute('webkit-playsinline', '');
   video.removeAttribute('controls');
 
-  if (!video.paused || video.dataset.playAttempt === 'pending') return;
+  if (!video.paused) {
+    setVideoPlaybackState(video, true);
+    return;
+  }
+  if (video.dataset.playAttempt === 'pending') return;
 
   video.dataset.playAttempt = 'pending';
   let playRequest;
@@ -25,17 +29,30 @@ function startMutedAutoplay(video) {
 
   if (playRequest?.then) {
     playRequest.then(
-      () => delete video.dataset.playAttempt,
-      () => delete video.dataset.playAttempt,
+      () => {
+        delete video.dataset.playAttempt;
+        setVideoPlaybackState(video, !video.paused);
+      },
+      () => {
+        delete video.dataset.playAttempt;
+        setVideoPlaybackState(video, false);
+      },
     );
   } else {
     delete video.dataset.playAttempt;
   }
 }
 
+function setVideoPlaybackState(video, isPlaying) {
+  video.closest('[data-autoplay-frame]')?.classList.toggle('is-video-playing', isPlaying);
+}
+
 autoplayVideos.forEach((video) => {
   video.addEventListener('loadedmetadata', () => startMutedAutoplay(video));
   video.addEventListener('canplay', () => startMutedAutoplay(video));
+  video.addEventListener('playing', () => setVideoPlaybackState(video, true));
+  video.addEventListener('pause', () => setVideoPlaybackState(video, false));
+  video.addEventListener('error', () => setVideoPlaybackState(video, false));
   startMutedAutoplay(video);
 
   if ('IntersectionObserver' in window) {

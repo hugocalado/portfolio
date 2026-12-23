@@ -81,7 +81,7 @@ const gallerySlides = [
   { src: 'assets/portfolio-gallery-11.webp', alt: 'Prancha com ilustrações e aplicação editorial.' },
   { src: 'assets/portfolio-gallery-13.webp', alt: 'Prancha de embalagem para Eleva Neurobots.' },
   { src: 'assets/portfolio-gallery-12.webp', alt: 'Prancha com projetos de embalagens para Neurobots.' },
-  { src: 'assets/portfolio-gallery-14.webp', alt: 'Prancha final de agradecimento do portfólio de Hugo Calado.' },
+  { src: 'assets/portfolio-gallery-14.png', alt: 'Prancha final de agradecimento do portfólio de Hugo Calado.' },
 ];
 let activeGalleryIndex = 0;
 const preloadedGalleryImages = new Set();

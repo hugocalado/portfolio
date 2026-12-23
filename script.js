@@ -122,6 +122,8 @@ document.addEventListener('keydown', (event) => {
 const ticker = document.querySelector('.ticker');
 const tickerTrack = ticker?.querySelector('.ticker-track');
 const tickerTemplate = tickerTrack?.querySelector('.ticker-group')?.cloneNode(true);
+let lastTickerWidth = 0;
+let lastTickerGroupWidth = 0;
 
 function fillTicker() {
   if (!ticker || !tickerTrack || !tickerTemplate) return;
@@ -129,17 +131,40 @@ function fillTicker() {
   const groupWidth = tickerTrack.querySelector('.ticker-group')?.getBoundingClientRect().width;
   const tickerWidth = ticker.getBoundingClientRect().width;
   if (!groupWidth || !tickerWidth) return;
+  if (Math.abs(tickerWidth - lastTickerWidth) < 1 && Math.abs(groupWidth - lastTickerGroupWidth) < 1) return;
 
   const groupsPerCycle = Math.max(2, Math.ceil(tickerWidth / groupWidth));
-  tickerTrack.replaceChildren();
-  for (let index = 0; index < groupsPerCycle * 2; index += 1) {
-    tickerTrack.append(tickerTemplate.cloneNode(true));
-  }
+  const makeCycle = () => {
+    const cycle = document.createElement('div');
+    cycle.className = 'ticker-cycle';
+    for (let index = 0; index < groupsPerCycle; index += 1) {
+      cycle.append(tickerTemplate.cloneNode(true));
+    }
+    return cycle;
+  };
+  const firstCycle = makeCycle();
+  const secondCycle = makeCycle();
+  tickerTrack.replaceChildren(firstCycle, secondCycle);
+
+  const cycleWidth = firstCycle.getBoundingClientRect().width;
+  if (!cycleWidth) return;
+  tickerTrack.style.setProperty('--ticker-distance', `${-cycleWidth}px`);
+  lastTickerWidth = tickerWidth;
+  lastTickerGroupWidth = groupWidth;
+  ticker.classList.add('is-ready');
 }
 
 fillTicker();
-window.addEventListener('resize', fillTicker, { passive: true });
-document.fonts?.ready.then(fillTicker);
+if ('ResizeObserver' in window) {
+  const tickerResizeObserver = new ResizeObserver(fillTicker);
+  tickerResizeObserver.observe(ticker);
+} else {
+  window.addEventListener('resize', fillTicker, { passive: true });
+}
+document.fonts?.ready.then(() => {
+  lastTickerGroupWidth = 0;
+  fillTicker();
+});
 
 const galleryDialog = document.querySelector('#portfolio-gallery');
 const galleryOpenButton = document.querySelector('[data-gallery-open]');
